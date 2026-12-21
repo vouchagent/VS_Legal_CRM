@@ -1,0 +1,276 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "deal",
+  "template",
+  "status",
+  "cb1",
+  "signature_account",
+  "signer_name",
+  "signer_email",
+  "section_fees",
+  "fee_arrangement",
+  "fee_details",
+  "section_letter",
+  "subject",
+  "body",
+  "section_tracking",
+  "envelope_id",
+  "external_url",
+  "sent_on",
+  "cb2",
+  "signed_on",
+  "signed_pdf",
+  "section_signing",
+  "sign_token",
+  "viewed_on",
+  "signed_name",
+  "signed_ip",
+  "signed_user_agent",
+  "body_hash",
+  "signed_sha256",
+  "decline_reason"
+ ],
+ "fields": [
+  {
+   "default": "EL-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "EL-.YYYY.-"
+  },
+  {
+   "fieldname": "deal",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Deal",
+   "options": "CRM Deal",
+   "reqd": 1
+  },
+  {
+   "fieldname": "template",
+   "fieldtype": "Link",
+   "label": "Template",
+   "options": "Engagement Template",
+   "reqd": 1
+  },
+  {
+   "default": "Draft",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Draft\nSent\nViewed\nSigned\nDeclined\nVoided",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "E-signature or CLM account",
+   "fieldname": "signature_account",
+   "fieldtype": "Link",
+   "label": "Send with",
+   "options": "Connector Account"
+  },
+  {
+   "fieldname": "signer_name",
+   "fieldtype": "Data",
+   "label": "Signer Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "signer_email",
+   "fieldtype": "Data",
+   "label": "Signer Email",
+   "options": "Email",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_fees",
+   "fieldtype": "Section Break",
+   "label": "Fees"
+  },
+  {
+   "default": "Hourly",
+   "fieldname": "fee_arrangement",
+   "fieldtype": "Select",
+   "label": "Fee Arrangement",
+   "options": "Hourly\nFlat fee\nContingency\nHybrid"
+  },
+  {
+   "fieldname": "fee_details",
+   "fieldtype": "Small Text",
+   "label": "Fee Details"
+  },
+  {
+   "fieldname": "section_letter",
+   "fieldtype": "Section Break",
+   "label": "Letter"
+  },
+  {
+   "fieldname": "subject",
+   "fieldtype": "Data",
+   "label": "Subject"
+  },
+  {
+   "description": "Rendered from the template; edit before sending.",
+   "fieldname": "body",
+   "fieldtype": "Text Editor",
+   "label": "Body"
+  },
+  {
+   "fieldname": "section_tracking",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "envelope_id",
+   "fieldtype": "Data",
+   "label": "Envelope ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_url",
+   "fieldtype": "Data",
+   "label": "Open in provider",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "label": "Sent On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "signed_on",
+   "fieldtype": "Datetime",
+   "label": "Signed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_pdf",
+   "fieldtype": "Attach",
+   "label": "Signed PDF",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_signing",
+   "fieldtype": "Section Break",
+   "label": "Built-in signing"
+  },
+  {
+   "fieldname": "sign_token",
+   "fieldtype": "Data",
+   "label": "Signing link token",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "viewed_on",
+   "fieldtype": "Datetime",
+   "label": "Viewed on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_name",
+   "fieldtype": "Data",
+   "label": "Signed as",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_ip",
+   "fieldtype": "Data",
+   "label": "Signer IP address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_user_agent",
+   "fieldtype": "Small Text",
+   "label": "Signer device",
+   "read_only": 1
+  },
+  {
+   "fieldname": "body_hash",
+   "fieldtype": "Data",
+   "label": "Document fingerprint (SHA-256)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_sha256",
+   "fieldtype": "Data",
+   "label": "Signed PDF fingerprint (SHA-256)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decline_reason",
+   "fieldtype": "Small Text",
+   "label": "Decline reason",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Engagement Letter",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

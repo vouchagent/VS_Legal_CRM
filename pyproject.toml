@@ -1,0 +1,62 @@
+[project]
+name = "vouchstone_legalcrm"
+authors = [{ name = "Vouchstone LegalCRM contributors" }]
+description = "Vouchstone LegalCRM: a legal CRM for law firms, built on Frappe CRM, with legal connectors"
+requires-python = ">=3.10"
+readme = "README.md"
+license = { text = "AGPL-3.0-only" }
+dynamic = ["version"]
+dependencies = [
+    # frappe and crm are installed and managed by bench.
+    "requests>=2.28.0",
+]
+
+[project.optional-dependencies]
+ai = ["anthropic>=1.0"]
+# Built-in documents and signing: https://github.com/vouchagent/Emboss
+documents = ["emboss-pdf[signing,verify]>=1.4"]
+mcp = ["mcp>=2.3,<3", "httpx>=0.27.0"]
+dev = ["pytest>=8.0", "responses>=0.25", "ruff>=0.6", "cryptography>=42"]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.bench.dev-dependencies]
+pytest = ">=8.0"
+responses = ">=0.25"
+
+[tool.bench.frappe-dependencies]
+frappe = ">=15.0.0,<17.0.0"
+
+[tool.bench.assets]
+build_dir = "./frontend"
+out_dir = "../vouchstone_legalcrm/public/frontend"
+index_html_path = "../vouchstone_legalcrm/www/legalcrm.html"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+extend-exclude = ["frontend", "node_modules"]
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "UP", "B", "RUF"]
+ignore = [
+    "E101", "W191",   # Frappe style uses tabs
+    "E501",           # line length is handled by the formatter
+    "B904",
+    "RUF012",         # ClassVar annotations on Frappe controllers
+    "RUF001", "RUF002", "RUF003",
+]
+
+[tool.ruff.lint.isort]
+known-first-party = ["vouchstone_legalcrm"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
+docstring-code-format = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests/unit"]
+addopts = "-q"

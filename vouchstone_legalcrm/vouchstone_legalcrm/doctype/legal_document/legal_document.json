@@ -1,0 +1,223 @@
+{
+ "actions": [],
+ "autoname": "format:DOC-{YYYY}-{#####}",
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "title",
+  "document_type",
+  "status",
+  "cb1",
+  "reference_doctype",
+  "reference_name",
+  "signer_name",
+  "signer_email",
+  "section_body",
+  "body",
+  "section_tracking",
+  "sent_on",
+  "signed_on",
+  "signed_pdf",
+  "section_signing",
+  "sign_token",
+  "viewed_on",
+  "signed_name",
+  "signed_ip",
+  "signed_user_agent",
+  "body_hash",
+  "signed_sha256",
+  "decline_reason"
+ ],
+ "fields": [
+  {
+   "fieldname": "title",
+   "fieldtype": "Data",
+   "label": "Title",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "document_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "Agreement\nLetter\nAuthorization\nNotice\nOther",
+   "default": "Agreement",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Draft\nSent\nViewed\nSigned\nDeclined\nVoided",
+   "default": "Draft",
+   "in_list_view": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break",
+   "label": ""
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "Record type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "label": "Record",
+   "options": "reference_doctype"
+  },
+  {
+   "fieldname": "signer_name",
+   "fieldtype": "Data",
+   "label": "Signer"
+  },
+  {
+   "fieldname": "signer_email",
+   "fieldtype": "Data",
+   "label": "Signer email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "section_body",
+   "fieldtype": "Section Break",
+   "label": "Document"
+  },
+  {
+   "fieldname": "body",
+   "fieldtype": "Text Editor",
+   "label": "Body"
+  },
+  {
+   "fieldname": "section_tracking",
+   "fieldtype": "Section Break",
+   "label": "Tracking"
+  },
+  {
+   "fieldname": "sent_on",
+   "fieldtype": "Datetime",
+   "label": "Sent on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_on",
+   "fieldtype": "Datetime",
+   "label": "Signed on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_pdf",
+   "fieldtype": "Attach",
+   "label": "Signed PDF",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_signing",
+   "fieldtype": "Section Break",
+   "label": "Built-in signing"
+  },
+  {
+   "fieldname": "sign_token",
+   "fieldtype": "Data",
+   "label": "Signing link token",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "viewed_on",
+   "fieldtype": "Datetime",
+   "label": "Viewed on",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_name",
+   "fieldtype": "Data",
+   "label": "Signed as",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_ip",
+   "fieldtype": "Data",
+   "label": "Signer IP address",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_user_agent",
+   "fieldtype": "Small Text",
+   "label": "Signer device",
+   "read_only": 1
+  },
+  {
+   "fieldname": "body_hash",
+   "fieldtype": "Data",
+   "label": "Document fingerprint (SHA-256)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "signed_sha256",
+   "fieldtype": "Data",
+   "label": "Signed PDF fingerprint (SHA-256)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "decline_reason",
+   "fieldtype": "Small Text",
+   "label": "Decline reason",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Legal Document",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "Sales Manager"
+  },
+  {
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "report": 1,
+   "print": 1,
+   "email": 1,
+   "role": "Sales User"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "share": 1,
+   "write": 1,
+   "role": "System Manager"
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "title",
+ "track_changes": 1
+}

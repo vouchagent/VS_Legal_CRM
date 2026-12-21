@@ -1,0 +1,59 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "crm_field",
+  "canonical_key",
+  "owner_side",
+  "transform"
+ ],
+ "fields": [
+  {
+   "fieldname": "crm_field",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "CRM field",
+   "reqd": 1
+  },
+  {
+   "description": "Canonical key, dotted paths allowed (client.email)",
+   "fieldname": "canonical_key",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Source key",
+   "reqd": 1
+  },
+  {
+   "default": "Source",
+   "fieldname": "owner_side",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Owner",
+   "options": "Source\nCRM"
+  },
+  {
+   "default": "none",
+   "fieldname": "transform",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Transform",
+   "options": "none\nlower\nupper\nstr\nint\nbool\ndate\ndatetime"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Sync Mapping Field",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,106 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "hash",
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "court_case",
+  "matter",
+  "entry_number",
+  "date_filed",
+  "description",
+  "document_url",
+  "external_id"
+ ],
+ "fields": [
+  {
+   "fieldname": "court_case",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Court Case",
+   "options": "Court Case",
+   "reqd": 1
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "label": "Matter",
+   "options": "Legal Matter",
+   "read_only": 1
+  },
+  {
+   "fieldname": "entry_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Entry Number"
+  },
+  {
+   "fieldname": "date_filed",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Date Filed"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Description"
+  },
+  {
+   "fieldname": "document_url",
+   "fieldtype": "Data",
+   "label": "Document",
+   "options": "URL"
+  },
+  {
+   "fieldname": "external_id",
+   "fieldtype": "Data",
+   "label": "External ID",
+   "read_only": 1,
+   "unique": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Docket Entry",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "report": 1,
+   "role": "Sales User"
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "date_filed",
+ "sort_order": "DESC",
+ "states": []
+}

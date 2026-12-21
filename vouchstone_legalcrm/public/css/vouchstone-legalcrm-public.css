@@ -1,0 +1,54 @@
+/* Vouchstone LegalCRM public pages: intake, booking, client portal. */
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("/assets/vouchstone_legalcrm/fonts/inter-latin-wght-normal.woff2") format("woff2-variations"); }
+:root {
+	--ink: #167a68;
+	--accent: #24a88d;
+	--bg: #fafafc;
+	--surface: #ffffff;
+	--line: #e2e8f0;
+	--text: #101a2f;
+	--muted: #54647f;
+	--good: #15803d;
+	--warn: #b45309;
+	--bad: #dc2626;
+	--radius: 10px;
+	font-family: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+	:root { --bg: #0b0f1a; --surface: #101a2f; --line: #26324a; --text: #f8fafc; --muted: #94a3b8; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font-size: 17px; line-height: 1.5; }
+.vl-top { background: var(--ink); color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 10px; }
+.vl-top .mark { width: 22px; height: 22px; border-radius: 6px; background: var(--accent); }
+.vl-top strong { font-size: 18px; letter-spacing: 0.2px; }
+.vl-wrap { max-width: 720px; margin: 32px auto; padding: 0 16px; }
+.vl-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; }
+h1 { font-size: 27px; margin: 0 0 6px; font-weight: 600; letter-spacing: -0.01em; }
+.vl-intro { color: var(--muted); margin: 0 0 20px; }
+.vl-field { margin-bottom: 16px; }
+.vl-field label { display: block; font-weight: 600; font-size: 16px; margin-bottom: 6px; }
+.vl-field .req { color: var(--accent); }
+input, select, textarea { width: 100%; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+input[type="checkbox"] { width: auto; margin-right: 8px; }
+textarea { min-height: 96px; resize: vertical; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.vl-btn { display: inline-block; background: var(--ink); color: #fff; border: 0; border-radius: 8px; padding: 11px 18px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; }
+.vl-btn.accent { background: var(--accent); }
+.vl-btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); }
+.vl-btn:disabled { opacity: 0.6; cursor: wait; }
+.vl-error { color: var(--bad); margin: 12px 0; }
+.vl-ok { color: var(--good); }
+.vl-slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; margin: 12px 0 20px; }
+.vl-slot { border: 1px solid var(--line); background: var(--bg); border-radius: 8px; padding: 8px; text-align: center; cursor: pointer; font: inherit; color: inherit; }
+.vl-slot[aria-pressed="true"] { border-color: var(--accent); outline: 2px solid var(--accent); }
+.vl-day { font-weight: 600; margin-top: 16px; }
+.vl-list { list-style: none; padding: 0; margin: 0; }
+.vl-list li { padding: 12px 0; border-bottom: 1px solid var(--line); display: flex; justify-content: space-between; gap: 12px; }
+.vl-chip { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 14px; background: var(--bg); border: 1px solid var(--line); }
+.vl-msg { padding: 10px 12px; border-radius: 8px; margin: 8px 0; max-width: 80%; }
+.vl-msg.me { background: color-mix(in srgb, var(--accent) 14%, var(--surface)); margin-left: auto; }
+.vl-msg.firm { background: var(--bg); border: 1px solid var(--line); }
+.vl-muted { color: var(--muted); font-size: 15px; }
+.vl-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 760px) { .vl-grid.two { grid-template-columns: 1fr 1fr; } }

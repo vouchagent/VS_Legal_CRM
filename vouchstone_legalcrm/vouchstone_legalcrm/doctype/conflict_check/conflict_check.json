@@ -1,0 +1,203 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "reference_doctype",
+  "reference_name",
+  "status",
+  "highest_severity",
+  "cb1",
+  "run_on",
+  "cleared_by",
+  "cleared_on",
+  "section_names_searched",
+  "prospect_names",
+  "adverse_names",
+  "section_possible_conflicts",
+  "hits",
+  "section_sign_off",
+  "waiver",
+  "notes",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "default": "CC-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "CC-.YYYY.-"
+  },
+  {
+   "fieldname": "reference_doctype",
+   "fieldtype": "Link",
+   "label": "For",
+   "options": "DocType",
+   "reqd": 1
+  },
+  {
+   "fieldname": "reference_name",
+   "fieldtype": "Dynamic Link",
+   "in_list_view": 1,
+   "label": "Record",
+   "options": "reference_doctype",
+   "reqd": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "default": "Pending",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Pending\nClear\nPossible Conflict\nConflict\nWaived"
+  },
+  {
+   "fieldname": "highest_severity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Highest Severity",
+   "options": "\nHigh\nMedium\nLow",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "run_on",
+   "fieldtype": "Datetime",
+   "label": "Run On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cleared_by",
+   "fieldtype": "Link",
+   "label": "Cleared By",
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cleared_on",
+   "fieldtype": "Datetime",
+   "label": "Cleared On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_names_searched",
+   "fieldtype": "Section Break",
+   "label": "Names searched"
+  },
+  {
+   "description": "One per line",
+   "fieldname": "prospect_names",
+   "fieldtype": "Small Text",
+   "label": "Prospect Names"
+  },
+  {
+   "description": "One per line",
+   "fieldname": "adverse_names",
+   "fieldtype": "Small Text",
+   "label": "Adverse Names"
+  },
+  {
+   "fieldname": "section_possible_conflicts",
+   "fieldtype": "Section Break",
+   "label": "Possible conflicts"
+  },
+  {
+   "fieldname": "hits",
+   "fieldtype": "Table",
+   "label": "Hits",
+   "options": "Conflict Hit"
+  },
+  {
+   "fieldname": "section_sign_off",
+   "fieldtype": "Section Break",
+   "label": "Sign-off"
+  },
+  {
+   "description": "Signed waiver, required when status is Waived",
+   "fieldname": "waiver",
+   "fieldtype": "Attach",
+   "label": "Waiver"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Small Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Conflict Check",
+   "print_hide": 1,
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "is_submittable": 1,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Conflict Check",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "amend": 1,
+   "cancel": 1,
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "track_changes": 1
+}

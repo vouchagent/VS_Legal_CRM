@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{{ title }}</title>
+	<link rel="stylesheet" href="/assets/vouchstone_legalcrm/css/vouchstone-legalcrm-public.css" />
+	<style>
+		:root { --ink: {{ brand_color }}; }
+		.vl-call { text-align: center; padding: 12px 0 4px; }
+		.vl-orb { width: 132px; height: 132px; border-radius: 50%; margin: 18px auto; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--ink) 55%, #fff), var(--ink)); box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 35%, transparent); transition: transform .15s ease-out; }
+		.vl-orb.live { animation: vl-pulse 2.4s ease-out infinite; }
+		.vl-orb.speaking { animation: vl-pulse 1s ease-out infinite; }
+		@keyframes vl-pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--ink) 40%, transparent); } 100% { box-shadow: 0 0 0 34px transparent; } }
+		@media (prefers-reduced-motion: reduce) { .vl-orb { animation: none !important; } }
+		.vl-status { min-height: 1.6em; color: var(--muted); }
+		.vl-end { background: #b42318 !important; }
+		.vl-small { font-size: .9em; color: var(--muted); margin-top: 16px; }
+	</style>
+</head>
+<body>
+	<header class="vl-top"><span class="mark"></span><strong>{{ firm_name }}</strong></header>
+	<main class="vl-wrap">
+		<div class="vl-card vl-call">
+			{% if not available %}
+			<h1>Voice intake is not available right now</h1>
+			<p class="vl-intro">Please use our <a href="/book">booking page</a> or contact {{ firm_name }} directly.</p>
+			{% else %}
+			<h1>Tell us what happened</h1>
+			<p class="vl-intro">Talk to our intake assistant now, any time of day. It takes a few minutes, and someone from {{ firm_name }} will follow up.</p>
+			<div class="vl-orb" id="orb" aria-hidden="true"></div>
+			<p class="vl-status" id="status" role="status" aria-live="polite"></p>
+			<button class="vl-btn" id="start" type="button">Start the call</button>
+			<button class="vl-btn vl-end" id="end" type="button" hidden>End call</button>
+			<p class="vl-small">You will be speaking with an AI assistant, not a lawyer. It cannot give legal advice. The call is transcribed for the firm. In an emergency, call 911.</p>
+			{% endif %}
+		</div>
+	</main>
+	{% if available %}
+	<script src="/assets/vouchstone_legalcrm/js/livekit-client.umd.js"></script>
+	<script>
+		(() => {
+			const { Room, RoomEvent, Track } = LivekitClient;
+			const $ = (id) => document.getElementById(id);
+			const status = (text) => ($("status").textContent = text);
+			let room = null;
+			function reset(text) {
+				$("start").hidden = false; $("start").disabled = false; $("end").hidden = true;
+				$("orb").className = "vl-orb"; status(text || "");
+				document.querySelectorAll("audio[data-vl]").forEach((el) => el.remove());
+				room = null;
+			}
+			$("start").addEventListener("click", async () => {
+				$("start").disabled = true; status("Connecting…");
+				try {
+					const res = await fetch("/api/method/vouchstone_legalcrm.api.voice.web_call", { method: "POST", headers: { Accept: "application/json", "X-Frappe-CSRF-Token": {{ csrf_token | tojson }} } });
+					const data = await res.json();
+					if (!res.ok) throw new Error("unavailable");
+					room = new Room({ adaptiveStream: true });
+					room.on(RoomEvent.TrackSubscribed, (track) => {
+						if (track.kind !== Track.Kind.Audio) return;
+						const el = track.attach(); el.dataset.vl = "1"; document.body.appendChild(el);
+					});
+					room.on(RoomEvent.ActiveSpeakersChanged, (speakers) => {
+						const agent = speakers.some((p) => p !== room.localParticipant);
+						$("orb").className = "vl-orb " + (agent ? "speaking" : "live");
+						status(agent ? "Assistant is speaking" : "Listening");
+					});
+					room.on(RoomEvent.Disconnected, () => reset("Call ended. Thank you — we have your details."));
+					await room.connect(data.message.url, data.message.token);
+					await room.localParticipant.setMicrophoneEnabled(true);
+					$("start").hidden = true; $("end").hidden = false; $("orb").className = "vl-orb live"; status("Connected. The assistant will greet you.");
+				} catch (e) {
+					if (room) room.disconnect();
+					reset(e && e.name === "NotAllowedError" ? "We need your microphone to take the call. Allow it and try again." : "We could not start the call. Please try again, or use the booking page.");
+				}
+			});
+			$("end").addEventListener("click", () => room && room.disconnect());
+		})();
+	</script>
+	{% endif %}
+</body>
+</html>

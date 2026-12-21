@@ -1,0 +1,422 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "firm_name",
+  "firm_email",
+  "cb0",
+  "brand_color",
+  "section_conflicts",
+  "auto_conflict_check",
+  "conflict_threshold",
+  "search_court_data",
+  "section_systems",
+  "practice_account",
+  "signature_account",
+  "document_account",
+  "court_account",
+  "folder_template",
+  "section_intake",
+  "speed_to_lead_minutes",
+  "consult_fee",
+  "payment_url",
+  "section_consultation_booking",
+  "booking_enabled",
+  "booking_attorney",
+  "consult_minutes",
+  "booking_days_ahead",
+  "cb_book",
+  "booking_start_hour",
+  "booking_end_hour",
+  "booking_weekdays",
+  "meeting_url",
+  "firm_jurisdictions",
+  "section_capture",
+  "capture_key",
+  "section_voice",
+  "voice_enabled",
+  "livekit_url",
+  "livekit_api_key",
+  "livekit_api_secret",
+  "elevenlabs_voice_id",
+  "voice_greeting",
+  "section_payments",
+  "stripe_secret_key",
+  "stripe_webhook_secret",
+  "payment_instructions",
+  "section_messaging",
+  "twilio_account_sid",
+  "twilio_auth_token",
+  "twilio_from_number",
+  "call_forward_to",
+  "sms_auto_reply",
+  "missed_call_text",
+  "tracking_numbers",
+  "section_agent",
+  "agent_enabled",
+  "agent_auto_assign",
+  "agent_followup_days",
+  "section_ai_assist",
+  "ai_enabled",
+  "anthropic_api_key",
+  "ai_model",
+  "section_security",
+  "webhook_ip_allowlist"
+ ],
+ "fields": [
+  {
+   "default": "Vouchstone Law",
+   "fieldname": "firm_name",
+   "fieldtype": "Data",
+   "label": "Firm Name"
+  },
+  {
+   "fieldname": "firm_email",
+   "fieldtype": "Data",
+   "label": "Firm Email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "cb0",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "#5B50E6",
+   "fieldname": "brand_color",
+   "fieldtype": "Color",
+   "label": "Brand Color"
+  },
+  {
+   "fieldname": "section_conflicts",
+   "fieldtype": "Section Break",
+   "label": "Conflicts"
+  },
+  {
+   "default": "1",
+   "fieldname": "auto_conflict_check",
+   "fieldtype": "Check",
+   "label": "Run conflict check on new leads"
+  },
+  {
+   "default": "88",
+   "fieldname": "conflict_threshold",
+   "fieldtype": "Int",
+   "label": "Fuzzy match threshold (0-100)"
+  },
+  {
+   "fieldname": "search_court_data",
+   "fieldtype": "Check",
+   "label": "Also search CourtListener party names"
+  },
+  {
+   "fieldname": "section_systems",
+   "fieldtype": "Section Break",
+   "label": "Systems"
+  },
+  {
+   "description": "Where engaged matters are created",
+   "fieldname": "practice_account",
+   "fieldtype": "Link",
+   "label": "Practice-management account",
+   "options": "Connector Account"
+  },
+  {
+   "fieldname": "signature_account",
+   "fieldtype": "Link",
+   "label": "Default e-signature account",
+   "options": "Connector Account"
+  },
+  {
+   "fieldname": "document_account",
+   "fieldtype": "Link",
+   "label": "Document account",
+   "options": "Connector Account"
+  },
+  {
+   "fieldname": "court_account",
+   "fieldtype": "Link",
+   "label": "Court data account",
+   "options": "Connector Account"
+  },
+  {
+   "default": "Clients/{client}/{matter_number} {matter}",
+   "fieldname": "folder_template",
+   "fieldtype": "Data",
+   "label": "Folder Template"
+  },
+  {
+   "fieldname": "section_intake",
+   "fieldtype": "Section Break",
+   "label": "Intake"
+  },
+  {
+   "default": "15",
+   "fieldname": "speed_to_lead_minutes",
+   "fieldtype": "Int",
+   "label": "Call back new leads within (minutes)"
+  },
+  {
+   "fieldname": "consult_fee",
+   "fieldtype": "Currency",
+   "label": "Consultation fee"
+  },
+  {
+   "description": "Stripe/LawPay payment link shown after booking",
+   "fieldname": "payment_url",
+   "fieldtype": "Data",
+   "label": "Payment link",
+   "options": "URL"
+  },
+  {
+   "fieldname": "section_consultation_booking",
+   "fieldtype": "Section Break",
+   "label": "Consultation booking"
+  },
+  {
+   "default": "1",
+   "fieldname": "booking_enabled",
+   "fieldtype": "Check",
+   "label": "Public booking enabled"
+  },
+  {
+   "fieldname": "booking_attorney",
+   "fieldtype": "Link",
+   "label": "Book with",
+   "options": "User"
+  },
+  {
+   "default": "30",
+   "fieldname": "consult_minutes",
+   "fieldtype": "Int",
+   "label": "Consultation length (minutes)"
+  },
+  {
+   "default": "14",
+   "fieldname": "booking_days_ahead",
+   "fieldtype": "Int",
+   "label": "Bookable days ahead"
+  },
+  {
+   "fieldname": "cb_book",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "9",
+   "fieldname": "booking_start_hour",
+   "fieldtype": "Int",
+   "label": "Day starts at (hour)"
+  },
+  {
+   "default": "17",
+   "fieldname": "booking_end_hour",
+   "fieldtype": "Int",
+   "label": "Day ends at (hour)"
+  },
+  {
+   "default": "0,1,2,3,4",
+   "description": "0 = Monday",
+   "fieldname": "booking_weekdays",
+   "fieldtype": "Data",
+   "label": "Weekdays"
+  },
+  {
+   "fieldname": "meeting_url",
+   "fieldtype": "Data",
+   "label": "Default meeting link",
+   "options": "URL"
+  },
+  {
+   "fieldname": "section_ai_assist",
+   "fieldtype": "Section Break",
+   "label": "AI assist"
+  },
+  {
+   "fieldname": "ai_enabled",
+   "fieldtype": "Check",
+   "label": "Enable AI assist"
+  },
+  {
+   "fieldname": "anthropic_api_key",
+   "fieldtype": "Password",
+   "label": "Anthropic API key"
+  },
+  {
+   "default": "claude-sonnet-5-5",
+   "fieldname": "ai_model",
+   "fieldtype": "Data",
+   "label": "Model"
+  },
+  {
+   "fieldname": "section_security",
+   "fieldtype": "Section Break",
+   "label": "Security"
+  },
+  {
+   "description": "Optional. One IP per line. Empty allows any IP with a valid URL token.",
+   "fieldname": "webhook_ip_allowlist",
+   "fieldtype": "Small Text",
+   "label": "Webhook IP allowlist"
+  },
+  {
+   "fieldname": "section_agent",
+   "fieldtype": "Section Break",
+   "label": "Agent"
+  },
+  {
+   "fieldname": "agent_enabled",
+   "fieldtype": "Check",
+   "label": "Agent triages new inquiries and chases stalled work",
+   "default": "1"
+  },
+  {
+   "fieldname": "agent_auto_assign",
+   "fieldtype": "Check",
+   "label": "Assign new inquiries to the routed owner without asking",
+   "default": "0"
+  },
+  {
+   "fieldname": "agent_followup_days",
+   "fieldtype": "Int",
+   "label": "Remind about unsigned engagement letters after (days)",
+   "default": "3"
+  },
+  {
+   "fieldname": "section_capture",
+   "fieldtype": "Section Break",
+   "label": "Lead capture"
+  },
+  {
+   "fieldname": "capture_key",
+   "fieldtype": "Password",
+   "label": "Capture key"
+  },
+  {
+   "fieldname": "firm_jurisdictions",
+   "fieldtype": "Data",
+   "label": "States the firm practices in"
+  },
+  {
+   "fieldname": "section_voice",
+   "fieldtype": "Section Break",
+   "label": "Voice intake"
+  },
+  {
+   "fieldname": "voice_enabled",
+   "fieldtype": "Check",
+   "label": "Answer calls with the voice assistant"
+  },
+  {
+   "fieldname": "livekit_url",
+   "fieldtype": "Data",
+   "label": "LiveKit URL"
+  },
+  {
+   "fieldname": "livekit_api_key",
+   "fieldtype": "Data",
+   "label": "LiveKit API key"
+  },
+  {
+   "fieldname": "livekit_api_secret",
+   "fieldtype": "Password",
+   "label": "LiveKit API secret"
+  },
+  {
+   "fieldname": "elevenlabs_voice_id",
+   "fieldtype": "Data",
+   "label": "ElevenLabs voice ID"
+  },
+  {
+   "fieldname": "voice_greeting",
+   "fieldtype": "Small Text",
+   "label": "Greeting"
+  },
+  {
+   "fieldname": "section_payments",
+   "fieldtype": "Section Break",
+   "label": "Payments"
+  },
+  {
+   "fieldname": "stripe_secret_key",
+   "fieldtype": "Password",
+   "label": "Stripe secret key"
+  },
+  {
+   "fieldname": "stripe_webhook_secret",
+   "fieldtype": "Password",
+   "label": "Stripe webhook signing secret"
+  },
+  {
+   "fieldname": "payment_instructions",
+   "fieldtype": "Small Text",
+   "label": "How to pay by check or wire"
+  },
+  {
+   "fieldname": "section_messaging",
+   "fieldtype": "Section Break",
+   "label": "Texting and calls"
+  },
+  {
+   "fieldname": "twilio_account_sid",
+   "fieldtype": "Data",
+   "label": "Twilio Account SID"
+  },
+  {
+   "fieldname": "twilio_auth_token",
+   "fieldtype": "Password",
+   "label": "Twilio auth token"
+  },
+  {
+   "fieldname": "twilio_from_number",
+   "fieldtype": "Data",
+   "label": "Texting number"
+  },
+  {
+   "fieldname": "sms_auto_reply",
+   "fieldtype": "Small Text",
+   "label": "Automatic reply to a first text"
+  },
+  {
+   "fieldname": "missed_call_text",
+   "fieldtype": "Small Text",
+   "label": "Text sent after a missed call"
+  },
+  {
+   "fieldname": "tracking_numbers",
+   "fieldtype": "Small Text",
+   "label": "Tracking numbers"
+  },
+  {
+   "fieldname": "call_forward_to",
+   "fieldtype": "Data",
+   "label": "Send calls to"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Vouchstone LegalCRM Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "read": 1,
+   "role": "Sales Manager",
+   "write": 1
+  },
+  {
+   "create": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

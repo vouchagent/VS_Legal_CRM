@@ -1,0 +1,281 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "matter_title",
+  "matter_number",
+  "status",
+  "cb1",
+  "practice_area",
+  "responsible_attorney",
+  "open_date",
+  "close_date",
+  "section_client",
+  "deal",
+  "client_contact",
+  "cb2",
+  "client_organization",
+  "client_name",
+  "section_parties",
+  "parties",
+  "section_ethical_wall",
+  "ethical_wall",
+  "walled_users",
+  "section_systems",
+  "source_account",
+  "external_id",
+  "external_url",
+  "cb3",
+  "document_account",
+  "document_folder_id",
+  "document_folder_url",
+  "document_folder_path",
+  "section_notes",
+  "description"
+ ],
+ "fields": [
+  {
+   "default": "MAT-.YYYY.-",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "MAT-.YYYY.-"
+  },
+  {
+   "fieldname": "matter_title",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Matter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "matter_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Matter Number"
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nPending\nClosed"
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "practice_area",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Practice Area",
+   "options": "Practice Area"
+  },
+  {
+   "fieldname": "responsible_attorney",
+   "fieldtype": "Link",
+   "label": "Responsible Attorney",
+   "options": "User"
+  },
+  {
+   "default": "Today",
+   "fieldname": "open_date",
+   "fieldtype": "Date",
+   "label": "Open Date"
+  },
+  {
+   "fieldname": "close_date",
+   "fieldtype": "Date",
+   "label": "Close Date"
+  },
+  {
+   "fieldname": "section_client",
+   "fieldtype": "Section Break",
+   "label": "Client"
+  },
+  {
+   "fieldname": "deal",
+   "fieldtype": "Link",
+   "label": "Deal",
+   "options": "CRM Deal"
+  },
+  {
+   "fieldname": "client_contact",
+   "fieldtype": "Link",
+   "label": "Client Contact",
+   "options": "Contact"
+  },
+  {
+   "fieldname": "cb2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "client_organization",
+   "fieldtype": "Link",
+   "label": "Client Organization",
+   "options": "CRM Organization"
+  },
+  {
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "label": "Client Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_parties",
+   "fieldtype": "Section Break",
+   "label": "Parties"
+  },
+  {
+   "fieldname": "parties",
+   "fieldtype": "Table",
+   "label": "Parties",
+   "options": "Matter Party"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_ethical_wall",
+   "fieldtype": "Section Break",
+   "label": "Ethical wall"
+  },
+  {
+   "description": "Only listed users and Sales Managers can see this matter.",
+   "fieldname": "ethical_wall",
+   "fieldtype": "Check",
+   "label": "Ethical Wall"
+  },
+  {
+   "depends_on": "ethical_wall",
+   "fieldname": "walled_users",
+   "fieldtype": "Table",
+   "label": "Users on the wall",
+   "options": "Matter Wall User"
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_systems",
+   "fieldtype": "Section Break",
+   "label": "Systems"
+  },
+  {
+   "fieldname": "source_account",
+   "fieldtype": "Link",
+   "label": "Source Account",
+   "options": "Connector Account"
+  },
+  {
+   "fieldname": "external_id",
+   "fieldtype": "Data",
+   "label": "External ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "external_url",
+   "fieldtype": "Data",
+   "label": "Open in source",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "cb3",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "document_account",
+   "fieldtype": "Link",
+   "label": "Document Account",
+   "options": "Connector Account"
+  },
+  {
+   "fieldname": "document_folder_id",
+   "fieldtype": "Data",
+   "label": "Folder ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "document_folder_url",
+   "fieldtype": "Data",
+   "label": "Folder",
+   "options": "URL",
+   "read_only": 1
+  },
+  {
+   "fieldname": "document_folder_path",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Folder path",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Text Editor",
+   "label": "Description"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Legal Matter",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "matter_number,client_name",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "matter_title",
+ "track_changes": 1
+}

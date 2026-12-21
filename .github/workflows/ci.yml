@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-and-unit:
+    name: Lint and unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install ruff pytest responses requests cryptography
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m pytest
+
+  frontend:
+    name: Front-end build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+      - run: cd frontend && yarn install --frozen-lockfile && yarn build
+
+  server:
+    name: Integration tests on Frappe + Frappe CRM
+    runs-on: ubuntu-latest
+    needs: lint-and-unit
+    services:
+      mariadb:
+        image: mariadb:10.11
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports: ["3306:3306"]
+        options: --health-cmd="healthcheck.sh --connect --innodb_initialized" --health-interval=5s --health-timeout=2s --health-retries=20
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: vouchstone_legalcrm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Configure MariaDB
+        run: |
+          mysql --host 127.0.0.1 --port 3306 -u root -proot -e "SET GLOBAL character_set_server = 'utf8mb4'; SET GLOBAL collation_server = 'utf8mb4_unicode_ci';"
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y wkhtmltopdf libmariadb-dev
+      - name: Create bench
+        run: |
+          pip install frappe-bench
+          bench init --skip-redis-config-generation --skip-assets --frappe-branch version-15 --python "$(which python)" ~/frappe-bench
+          cd ~/frappe-bench
+          bench set-mariadb-host 127.0.0.1
+          bench set-redis-cache-host redis://127.0.0.1:6379
+          bench set-redis-queue-host redis://127.0.0.1:6379
+          bench set-redis-socketio-host redis://127.0.0.1:6379
+          bench get-app https://github.com/frappe/crm --branch main --skip-assets
+          bench get-app "$GITHUB_WORKSPACE/vouchstone_legalcrm" --skip-assets
+          ./env/bin/pip install responses
+      - name: Create site
+        run: |
+          cd ~/frappe-bench
+          bench new-site test.localhost --db-root-password root --admin-password admin --install-app crm --install-app vouchstone_legalcrm
+          bench --site test.localhost set-config allow_tests true
+      - name: Run integration tests
+        run: cd ~/frappe-bench && bench --site test.localhost run-tests --app vouchstone_legalcrm

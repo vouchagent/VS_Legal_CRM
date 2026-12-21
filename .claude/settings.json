@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(python -m pytest:*)",
+      "Bash(ruff check:*)",
+      "Bash(ruff format:*)",
+      "Bash(make lint)",
+      "Bash(make test-unit)",
+      "Bash(make build)",
+      "Bash(cd frontend && yarn build)",
+      "Bash(git status)",
+      "Bash(git diff:*)",
+      "Bash(git log:*)",
+      "Bash(bench --site * run-tests:*)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(**/site_config.json)",
+      "Bash(bench drop-site:*)",
+      "Bash(git push --force:*)"
+    ]
+  }
+}

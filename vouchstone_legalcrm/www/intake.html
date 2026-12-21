@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{{ title }} · {{ firm_name }}</title>
+	<link rel="stylesheet" href="/assets/vouchstone_legalcrm/css/vouchstone-legalcrm-public.css" />
+	<style>:root { --ink: {{ brand_color }}; }</style>
+</head>
+<body>
+	<header class="vl-top"><span class="mark"></span><strong>{{ firm_name }}</strong></header>
+	<main class="vl-wrap">
+		<div class="vl-card" id="card">
+			<h1>{{ schema.title }}</h1>
+			{% if schema.intro %}<p class="vl-intro">{{ schema.intro }}</p>{% endif %}
+			<form id="intake" novalidate>
+				{% for q in schema.questions %}
+				<div class="vl-field" data-key="{{ q.fieldname }}" {% if q.show_if_field %}data-show-field="{{ q.show_if_field }}" data-show-value="{{ q.show_if_value }}" hidden{% endif %}>
+					{% if q.fieldtype == "Check" %}
+					<label><input type="checkbox" name="{{ q.fieldname }}" value="1" />{{ q.label }}</label>
+					{% else %}
+					<label for="f-{{ q.fieldname }}">{{ q.label }}{% if q.required %} <span class="req">*</span>{% endif %}</label>
+					{% if q.fieldtype == "Small Text" %}
+					<textarea id="f-{{ q.fieldname }}" name="{{ q.fieldname }}" {% if q.required %}data-required="1"{% endif %}></textarea>
+					{% elif q.fieldtype == "Select" %}
+					<select id="f-{{ q.fieldname }}" name="{{ q.fieldname }}" {% if q.required %}data-required="1"{% endif %}>
+						<option value="">Choose…</option>
+						{% for o in q.options %}{% if o %}<option value="{{ o }}">{{ o }}</option>{% endif %}{% endfor %}
+					</select>
+					{% else %}
+					<input id="f-{{ q.fieldname }}" name="{{ q.fieldname }}"
+						type="{{ {'Email': 'email', 'Phone': 'tel', 'Date': 'date', 'Int': 'number'}.get(q.fieldtype, 'text') }}"
+						{% if q.required %}data-required="1"{% endif %} />
+					{% endif %}
+					{% endif %}
+				</div>
+				{% endfor %}
+				<div class="vl-error" id="error" role="alert" hidden></div>
+				<button class="vl-btn accent" type="submit" id="submit">Send</button>
+			</form>
+		</div>
+	</main>
+	<script>
+	(function () {
+		const form = document.getElementById("intake");
+		const route = {{ schema.route | tojson }};
+		function values() {
+			const out = {};
+			for (const el of form.elements) {
+				if (!el.name) continue;
+				const field = el.closest(".vl-field");
+				if (field && field.hidden) continue;
+				out[el.name] = el.type === "checkbox" ? (el.checked ? 1 : 0) : el.value;
+			}
+			return out;
+		}
+		function applyRules() {
+			const v = values();
+			document.querySelectorAll("[data-show-field]").forEach((field) => {
+				const current = form.elements[field.dataset.showField];
+				let value = current ? (current.type === "checkbox" ? (current.checked ? "1" : "0") : current.value) : "";
+				field.hidden = String(value) !== String(field.dataset.showValue);
+			});
+		}
+		form.addEventListener("input", applyRules);
+		form.addEventListener("change", applyRules);
+		form.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			const err = document.getElementById("error");
+			err.hidden = true;
+			const missing = [...form.querySelectorAll("[data-required]")].filter((el) => !el.closest(".vl-field").hidden && !el.value.trim());
+			if (missing.length) { err.textContent = "Please fill in the required fields."; err.hidden = false; missing[0].focus(); return; }
+			const btn = document.getElementById("submit");
+			btn.disabled = true;
+			try {
+				const q = new URLSearchParams(location.search);
+				const tracking = { landing_page: document.referrer || location.href.split("?")[0] };
+				for (const k of ["source", "utm_source", "utm_medium", "utm_campaign"]) if (q.get(k)) tracking[k] = q.get(k).slice(0, 140);
+				const body = new URLSearchParams({ route, answers: JSON.stringify(values()), tracking: JSON.stringify(tracking) });
+				const res = await fetch("/api/method/vouchstone_legalcrm.api.intake.submit", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "X-Frappe-CSRF-Token": {{ csrf_token | tojson }} }, body });
+				const data = await res.json();
+				if (!res.ok) throw new Error(data._server_messages ? JSON.parse(JSON.parse(data._server_messages)[0]).message : (data.exception || "Something went wrong"));
+				const card = document.getElementById("card");
+				card.innerHTML = "";
+				const h = document.createElement("h1"); h.textContent = "Thank you"; card.appendChild(h);
+				const p = document.createElement("p"); p.textContent = data.message.message; card.appendChild(p);
+				if (data.message.booking_url) { const a = document.createElement("a"); a.className = "vl-btn accent"; a.href = data.message.booking_url; a.textContent = "Book a consultation"; card.appendChild(a); }
+			} catch (ex) {
+				err.textContent = String(ex.message || ex).replace(/<[^>]+>/g, " "); err.hidden = false; btn.disabled = false;
+			}
+		});
+		applyRules();
+	})();
+	</script>
+</body>
+</html>

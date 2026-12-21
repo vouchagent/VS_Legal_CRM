@@ -1,0 +1,12 @@
+/* Vouchstone look for the pages the framework renders: login, password reset, error pages. */
+@font-face { font-family: "Inter Variable"; font-style: normal; font-display: swap; font-weight: 100 900; src: url("/assets/vouchstone_legalcrm/fonts/inter-latin-wght-normal.woff2") format("woff2-variations"); }
+:root { --primary: #167a68; --primary-color: #167a68; --btn-primary: #167a68; --brand-color: #167a68; --font-stack: "Inter Variable", Inter, ui-sans-serif, system-ui, sans-serif; }
+body { font-size: 16px; font-family: var(--font-stack); background: #fafafc; color: #101a2f; }
+.btn.btn-primary, .btn-primary { background-color: #167a68 !important; border-color: #167a68 !important; color: #fff !important; }
+.btn.btn-primary:hover, .btn-primary:hover { background-color: #125b50 !important; }
+a { color: #167a68; }
+.form-control:focus { border-color: #167a68 !important; box-shadow: 0 0 0 2px rgba(22, 122, 104, 0.2) !important; }
+.for-login .page-card, .page-card { border: 1px solid #e2e8f0; border-radius: 12px; box-shadow: 0 1px 3px rgba(16, 26, 47, 0.06); }
+.page-card-head .app-logo, .app-logo { border-radius: 8px; }
+/* The site footer and top navigation belong to the framework's website, not to the product. */
+.web-footer, footer.web-footer, .navbar.navbar-light { display: none !important; }

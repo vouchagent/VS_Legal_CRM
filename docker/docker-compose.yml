@@ -1,0 +1,48 @@
+# Local development stack: MariaDB, Redis and a Frappe bench with Frappe CRM + Vouchstone LegalCRM.
+# Works on Apple Silicon and Intel Macs. Usage: make docker-up (first run takes ~10 minutes).
+name: vouchstone-legalcrm
+services:
+  mariadb:
+    image: mariadb:10.11
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --skip-character-set-client-handshake
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-vouchstone_legalcrm}
+    volumes:
+      - mariadb-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+
+  redis:
+    image: redis:7-alpine
+
+  frappe:
+    image: frappe/bench:latest
+    command: bash /workspace/vouchstone_legalcrm/docker/init.sh
+    environment:
+      SHELL: /bin/bash
+      DB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-vouchstone_legalcrm}
+      SITE: ${SITE:-legalcrm.localhost}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-admin}
+      DEMO: ${DEMO:-1}
+    working_dir: /home/frappe
+    volumes:
+      - ..:/workspace/vouchstone_legalcrm
+      - bench:/home/frappe/frappe-bench
+    ports:
+      - "8000:8000"
+      - "9000:9000"
+      - "8080:8080"
+    depends_on:
+      mariadb:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+volumes:
+  mariadb-data:
+  bench:

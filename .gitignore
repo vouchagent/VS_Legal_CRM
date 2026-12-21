@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.ruff_cache/
+
+# Node / front end
+node_modules/
+frontend/dist/
+vouchstone_legalcrm/public/frontend/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local config and secrets
+.env
+*.local.json
+.claude/settings.local.json

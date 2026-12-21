@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{{ title }}</title>
+	<link rel="stylesheet" href="/assets/vouchstone_legalcrm/css/vouchstone-legalcrm-public.css" />
+	<style>:root { --ink: {{ brand_color }}; }</style>
+</head>
+<body>
+	<header class="vl-top"><span class="mark"></span><strong>{{ firm_name }}</strong><span style="margin-left:auto"><a href="/?cmd=web_logout" style="color:#fff">Sign out</a></span></header>
+	<main class="vl-wrap" style="max-width: 960px">
+		{% if not is_client %}
+		<div class="vl-card"><h1>No matters yet</h1><p class="vl-intro">Your account is not linked to a matter. Please contact your attorney.</p></div>
+		{% else %}
+		<div class="vl-grid two">
+			<div class="vl-card"><h1 style="font-size:20px">Your matters</h1><ul class="vl-list" id="matters"></ul></div>
+			<div class="vl-card" id="detail"><p class="vl-muted">Choose a matter to see documents, dates and messages.</p></div>
+		</div>
+		{% endif %}
+	</main>
+	{% if is_client %}
+	<script>
+	(function () {
+		const csrf = {{ frappe.sessions.get_csrf_token() | tojson }};
+		const api = (m, opts = {}) => fetch("/api/method/vouchstone_legalcrm.api.portal." + m, { headers: { Accept: "application/json", "X-Frappe-CSRF-Token": csrf }, ...opts }).then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error("Request failed"); return d.message; });
+		const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+		async function load() {
+			const list = document.getElementById("matters");
+			const matters = await api("my_matters");
+			list.innerHTML = "";
+			for (const m of matters) {
+				const li = el("li"); const a = el("a", "", m.matter_title); a.href = "#"; a.onclick = (e) => { e.preventDefault(); open(m.name); };
+				li.appendChild(a); li.appendChild(el("span", "vl-chip", m.status)); list.appendChild(li);
+			}
+			if (matters.length === 1) open(matters[0].name);
+		}
+		async function open(name) {
+			const d = await api("matter?matter=" + encodeURIComponent(name));
+			const box = document.getElementById("detail"); box.innerHTML = "";
+			box.appendChild(el("h1", "", d.matter.matter_title)).style.fontSize = "20px";
+			if (d.matter.attorney_name) box.appendChild(el("p", "vl-muted", "Your attorney: " + d.matter.attorney_name));
+			for (const s of d.signatures) { const a = el("a", "vl-btn accent", "Sign your engagement letter"); a.href = s.external_url || "#"; box.appendChild(a); }
+			box.appendChild(el("h3", "", "Key dates"));
+			const dl = el("ul", "vl-list"); d.deadlines.forEach((x) => { const li = el("li"); li.appendChild(el("span", "", x.title)); li.appendChild(el("span", "vl-muted", x.due_date)); dl.appendChild(li); });
+			if (!d.deadlines.length) dl.appendChild(el("li", "vl-muted", "No upcoming dates"));
+			box.appendChild(dl);
+			box.appendChild(el("h3", "", "Documents"));
+			const docs = el("ul", "vl-list"); d.documents.forEach((x) => { const li = el("li"); const a = el("a", "", x.file_name); a.href = x.url; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); docs.appendChild(li); });
+			if (!d.documents.length) docs.appendChild(el("li", "vl-muted", "No documents shared yet"));
+			box.appendChild(docs);
+			const up = el("form"); const file = el("input"); file.type = "file"; const ub = el("button", "vl-btn ghost", "Upload"); ub.type = "submit"; up.appendChild(file); up.appendChild(ub);
+			up.onsubmit = async (e) => { e.preventDefault(); if (!file.files[0]) return; const fd = new FormData(); fd.append("file", file.files[0]); fd.append("matter", name); ub.disabled = true; await fetch("/api/method/vouchstone_legalcrm.api.portal.upload", { method: "POST", body: fd, headers: { "X-Frappe-CSRF-Token": csrf } }); open(name); };
+			box.appendChild(up);
+			box.appendChild(el("h3", "", "Messages"));
+			const thread = el("div"); d.messages.forEach((m) => thread.appendChild(el("div", "vl-msg " + (m.from_client ? "me" : "firm"), m.message))); box.appendChild(thread);
+			const f = el("form"); const t = el("textarea"); t.placeholder = "Write to your legal team"; const sb = el("button", "vl-btn", "Send"); sb.type = "submit"; f.appendChild(t); f.appendChild(sb);
+			f.onsubmit = async (e) => { e.preventDefault(); if (!t.value.trim()) return; sb.disabled = true; await api("post_message", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", "X-Frappe-CSRF-Token": csrf, Accept: "application/json" }, body: new URLSearchParams({ matter: name, message: t.value }) }); open(name); };
+			box.appendChild(f);
+		}
+		load();
+	})();
+	</script>
+	{% endif %}
+</body>
+</html>

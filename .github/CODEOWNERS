@@ -1,0 +1,6 @@
+# Security-sensitive areas need a second review. Replace YOUR-ORG/TEAM with real
+# GitHub teams and uncomment.
+# /vouchstone_legalcrm/permissions.py        YOUR-ORG/security
+# /vouchstone_legalcrm/core/signatures.py    YOUR-ORG/security
+# /vouchstone_legalcrm/api/webhook.py        YOUR-ORG/security
+# /vouchstone_legalcrm/core/conflicts.py     YOUR-ORG/legal-ops

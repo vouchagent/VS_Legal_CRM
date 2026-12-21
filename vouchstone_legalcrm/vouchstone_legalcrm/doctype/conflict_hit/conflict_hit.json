@@ -1,0 +1,103 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "searched_name",
+  "searched_role",
+  "matched_name",
+  "matched_role",
+  "matched_doctype",
+  "matched_record",
+  "match_type",
+  "score",
+  "severity",
+  "source",
+  "disposition"
+ ],
+ "fields": [
+  {
+   "fieldname": "searched_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Searched Name"
+  },
+  {
+   "fieldname": "searched_role",
+   "fieldtype": "Data",
+   "label": "Searched Role"
+  },
+  {
+   "fieldname": "matched_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Matched Name"
+  },
+  {
+   "fieldname": "matched_role",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Matched Role"
+  },
+  {
+   "fieldname": "matched_doctype",
+   "fieldtype": "Link",
+   "label": "Matched Type",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "matched_record",
+   "fieldtype": "Dynamic Link",
+   "label": "Matched Record",
+   "options": "matched_doctype"
+  },
+  {
+   "fieldname": "match_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Match Type",
+   "options": "Exact\nAlias\nFuzzy"
+  },
+  {
+   "fieldname": "score",
+   "fieldtype": "Float",
+   "label": "Score",
+   "precision": "1"
+  },
+  {
+   "fieldname": "severity",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Severity",
+   "options": "High\nMedium\nLow"
+  },
+  {
+   "fieldname": "source",
+   "fieldtype": "Data",
+   "label": "Source"
+  },
+  {
+   "default": "Not reviewed",
+   "fieldname": "disposition",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Disposition",
+   "options": "Not reviewed\nNot a conflict\nConflict\nWaived"
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Conflict Hit",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

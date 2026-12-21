@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>{{ title }}</title>
+	<link rel="stylesheet" href="/assets/vouchstone_legalcrm/css/vouchstone-legalcrm-public.css" />
+	<style>:root { --ink: {{ brand_color }}; }</style>
+</head>
+<body>
+	<header class="vl-top"><span class="mark"></span><strong>{{ firm_name }}</strong></header>
+	<main class="vl-wrap">
+		<div class="vl-card" id="card">
+			<h1>Book a consultation</h1>
+			{% if not enabled %}
+			<p class="vl-intro">Online booking is not available right now. Please call or email us.</p>
+			{% else %}
+			<p class="vl-intro">{{ minutes }} minutes with an attorney. Times are shown in the firm's time zone.</p>
+			<div id="slots"><p class="vl-muted">Loading available times…</p></div>
+			<form id="book" hidden>
+				<div class="vl-field"><label for="name">Your name <span class="req">*</span></label><input id="name" required /></div>
+				<div class="vl-field"><label for="email">Email <span class="req">*</span></label><input id="email" type="email" required /></div>
+				<div class="vl-field"><label for="phone">Phone</label><input id="phone" type="tel" /></div>
+				<div class="vl-field"><label for="notes">Anything we should know?</label><textarea id="notes"></textarea></div>
+				<div class="vl-error" id="error" role="alert" hidden></div>
+				<button class="vl-btn accent" id="submit" type="submit">Confirm booking</button>
+			</form>
+			{% endif %}
+		</div>
+	</main>
+	{% if enabled %}
+	<script>
+	(function () {
+		// Look fields up by id: a bare `name` would be window.name, not the input.
+		const el = (id) => document.getElementById(id);
+		let chosen = null;
+		const slotsEl = document.getElementById("slots");
+		const form = document.getElementById("book");
+		function fmtDay(s) { return new Date(s.replace(" ", "T")).toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" }); }
+		function fmtTime(s) { return new Date(s.replace(" ", "T")).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }); }
+		fetch("/api/method/vouchstone_legalcrm.api.intake.slots", { headers: { Accept: "application/json" } })
+			.then((r) => r.json())
+			.then((d) => {
+				const slots = d.message || [];
+				slotsEl.innerHTML = "";
+				if (!slots.length) { slotsEl.innerHTML = '<p class="vl-muted">No times are open in the next two weeks. Please contact us.</p>'; return; }
+				let day = null, grid = null;
+				for (const s of slots) {
+					const d0 = s.start.slice(0, 10);
+					if (d0 !== day) {
+						day = d0;
+						const h = document.createElement("div"); h.className = "vl-day"; h.textContent = fmtDay(s.start); slotsEl.appendChild(h);
+						grid = document.createElement("div"); grid.className = "vl-slots"; slotsEl.appendChild(grid);
+					}
+					const b = document.createElement("button"); b.type = "button"; b.className = "vl-slot"; b.textContent = fmtTime(s.start); b.setAttribute("aria-pressed", "false");
+					b.onclick = () => { document.querySelectorAll(".vl-slot").forEach((x) => x.setAttribute("aria-pressed", "false")); b.setAttribute("aria-pressed", "true"); chosen = s.start; form.hidden = false; form.scrollIntoView({ behavior: "smooth", block: "start" }); el("name").focus({ preventScroll: true }); };
+					grid.appendChild(b);
+				}
+			});
+		form.addEventListener("submit", async (e) => {
+			e.preventDefault();
+			const err = document.getElementById("error"); err.hidden = true;
+			const btn = document.getElementById("submit"); btn.disabled = true;
+			try {
+				const body = new URLSearchParams({ start: chosen, name: el("name").value, email: el("email").value, phone: el("phone").value, notes: el("notes").value });
+				const res = await fetch("/api/method/vouchstone_legalcrm.api.intake.book", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "X-Frappe-CSRF-Token": {{ csrf_token | tojson }} }, body });
+				const data = await res.json();
+				if (!res.ok) throw new Error(data._server_messages ? JSON.parse(JSON.parse(data._server_messages)[0]).message : "Could not book that time");
+				const sentTo = el("email").value;
+				const card = document.getElementById("card"); card.innerHTML = "";
+				const h = document.createElement("h1"); h.textContent = "You're booked"; card.appendChild(h);
+				const p = document.createElement("p"); p.textContent = "We sent a confirmation to " + sentTo + " for " + fmtDay(chosen) + " at " + fmtTime(chosen) + "."; card.appendChild(p);
+				if (data.message.payment_url) { const a = document.createElement("a"); a.className = "vl-btn accent"; a.href = data.message.payment_url; a.textContent = "Pay the consultation fee"; card.appendChild(a); }
+			} catch (ex) { err.textContent = ex.message; err.hidden = false; btn.disabled = false; }
+		});
+	})();
+	</script>
+	{% endif %}
+</body>
+</html>

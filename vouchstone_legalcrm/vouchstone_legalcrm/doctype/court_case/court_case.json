@@ -1,0 +1,141 @@
+{
+ "actions": [],
+ "allow_rename": 0,
+ "autoname": "naming_series:",
+ "creation": "2026-12-15 10:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "naming_series",
+  "matter",
+  "case_name",
+  "court",
+  "docket_number",
+  "cb1",
+  "court_account",
+  "courtlistener_docket_id",
+  "alert_id",
+  "last_entry_date",
+  "url"
+ ],
+ "fields": [
+  {
+   "default": "CASE-.#####",
+   "fieldname": "naming_series",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Series",
+   "options": "CASE-.#####"
+  },
+  {
+   "fieldname": "matter",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Matter",
+   "options": "Legal Matter",
+   "reqd": 1
+  },
+  {
+   "fieldname": "case_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Case Name"
+  },
+  {
+   "description": "CourtListener court ID, e.g. nysd",
+   "fieldname": "court",
+   "fieldtype": "Data",
+   "label": "Court"
+  },
+  {
+   "fieldname": "docket_number",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Docket Number",
+   "reqd": 1
+  },
+  {
+   "fieldname": "cb1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "court_account",
+   "fieldtype": "Link",
+   "label": "Court Data Account",
+   "options": "Connector Account"
+  },
+  {
+   "fieldname": "courtlistener_docket_id",
+   "fieldtype": "Data",
+   "label": "CourtListener Docket ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "alert_id",
+   "fieldtype": "Data",
+   "label": "Docket Alert ID",
+   "read_only": 1
+  },
+  {
+   "fieldname": "last_entry_date",
+   "fieldtype": "Date",
+   "label": "Last Entry Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "url",
+   "fieldtype": "Data",
+   "label": "Docket",
+   "options": "URL",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 0,
+ "links": [],
+ "modified": "2026-12-15 10:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Vouchstone LegalCRM",
+ "name": "Court Case",
+ "naming_rule": "By \"Naming Series\" field",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "Sales User",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "case_name"
+}

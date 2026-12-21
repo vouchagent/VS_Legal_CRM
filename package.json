@@ -1,0 +1,11 @@
+{
+	"private": true,
+	"name": "vouchstone-legalcrm",
+	"description": "Vouchstone LegalCRM legal CRM web app",
+	"license": "AGPL-3.0-only",
+	"scripts": {
+		"postinstall": "cd frontend && yarn install --check-files",
+		"dev": "cd frontend && yarn dev",
+		"build": "cd frontend && yarn build"
+	}
+}

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex" />
+	<meta name="referrer" content="no-referrer" />
+	<title>{{ title }}</title>
+	<link rel="stylesheet" href="/assets/vouchstone_legalcrm/css/vouchstone-legalcrm-public.css" />
+	<style>
+		:root { --ink: {{ brand_color }}; }
+		.vl-amount { font-size: 2.6rem; font-weight: 700; letter-spacing: -0.02em; margin: 6px 0 2px; }
+		.vl-kv { color: var(--muted); margin: 0 0 16px; }
+		.vl-box { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; margin: 16px 0; white-space: pre-line; }
+		.vl-paid { display: inline-block; background: #e7f6ec; color: #116b35; border-radius: 999px; padding: 4px 12px; font-weight: 600; }
+		.vl-small { font-size: .9em; color: var(--muted); }
+	</style>
+</head>
+<body>
+	<header class="vl-top"><span class="mark"></span><strong>{{ firm_name }}</strong></header>
+	<main class="vl-wrap">
+		<div class="vl-card" id="card">
+			{% if not found %}
+			<h1>This payment link is not valid any more</h1>
+			<p class="vl-intro">It may have been cancelled or replaced. Please ask {{ firm_name }} for a new one.</p>
+			{% else %}
+			<p class="vl-intro" id="intro">Loading…</p>
+			{% endif %}
+		</div>
+	</main>
+	{% if found %}
+	<script>
+		(async () => {
+			const token = {{ token | tojson }};
+			const card = document.getElementById("card");
+			const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+			const api = (method, opts) => fetch(`/api/method/vouchstone_legalcrm.api.pay.${method}`, opts).then(async (r) => { const d = await r.json(); if (!r.ok) throw new Error("failed"); return d.message; });
+			try {
+				const p = await api("view?token=" + encodeURIComponent(token), { headers: { Accept: "application/json" } });
+				card.textContent = "";
+				card.append(el("h1", "", p.title), el("div", "vl-amount", p.amount), el("p", "vl-kv", (p.payer ? p.payer + " · " : "") + "requested by " + p.firm));
+				if (p.note) card.append(el("div", "vl-box", p.note));
+				if (p.status === "Paid") {
+					card.append(el("span", "vl-paid", "Paid"), el("p", "vl-intro", "Thank you. A receipt was emailed to you."));
+					return;
+				}
+				if (new URLSearchParams(location.search).get("paid")) card.append(el("p", "vl-intro", "Thank you. Your payment is being confirmed; this page will show Paid in a moment."));
+				const msg = el("p", "vl-small", "");
+				if (p.card) {
+					const btn = el("button", "vl-btn accent", "Pay " + p.amount + " by card");
+					btn.type = "button";
+					btn.addEventListener("click", async () => {
+						btn.disabled = true; msg.textContent = "Opening the secure payment page…";
+						try {
+							const out = await api("checkout", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded", Accept: "application/json", "X-Frappe-CSRF-Token": {{ csrf_token | tojson }} }, body: new URLSearchParams({ token }) });
+							location.href = out.url;
+						} catch (e) { btn.disabled = false; msg.textContent = "We could not start the card payment. Please try again or contact the firm."; }
+					});
+					card.append(btn, el("p", "vl-small", "Card details are entered on Stripe's secure page. " + p.firm + " never sees your card number."));
+				}
+				if (p.instructions) { card.append(el("h2", "", p.card ? "Or pay another way" : "How to pay"), el("div", "vl-box", p.instructions)); }
+				if (!p.card && !p.instructions) card.append(el("p", "vl-intro", "Please contact " + p.firm + " to arrange payment."));
+				card.append(msg);
+			} catch (e) {
+				card.textContent = ""; card.append(el("h1", "", "Something went wrong"), el("p", "vl-intro", "Please refresh the page, or contact the firm."));
+			}
+		})();
+	</script>
+	{% endif %}
+</body>
+</html>

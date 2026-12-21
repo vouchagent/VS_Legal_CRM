@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="robots" content="noindex" />
+	<meta name="referrer" content="no-referrer" />
+	<title>{{ title }}</title>
+	<link rel="stylesheet" href="/assets/vouchstone_legalcrm/css/vouchstone-legalcrm-public.css" />
+	<style>
+		:root { --ink: {{ brand_color }}; }
+		.vl-doc { border: 1px solid var(--line); border-radius: 10px; padding: 20px; max-height: 60vh; overflow-y: auto; background: #fff; font-family: Georgia, "Times New Roman", serif; line-height: 1.6; }
+		.vl-doc h1 { font-size: 1.3em; } .vl-doc h2 { font-size: 1.15em; } .vl-doc h3 { font-size: 1.05em; }
+		.vl-check { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+		.vl-check input { width: 22px; height: 22px; flex: none; margin-top: 2px; }
+		.vl-sig { font-family: "Snell Roundhand", "Segoe Script", "Brush Script MT", cursive; font-size: 30px; min-height: 44px; border-bottom: 1px solid var(--line); margin: 6px 0 14px; }
+		.vl-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+		.vl-link { background: none; border: 0; color: var(--muted); text-decoration: underline; cursor: pointer; font: inherit; padding: 8px 0; }
+	</style>
+</head>
+<body>
+	<header class="vl-top"><span class="mark"></span><strong>{{ firm_name }}</strong></header>
+	<main class="vl-wrap">
+		<div class="vl-card" id="card">
+			{% if not found %}
+			<h1>This link is not valid any more</h1>
+			<p class="vl-intro">It may have expired or been replaced. Please ask {{ firm_name }} to send a new one.</p>
+			{% else %}
+			<h1 id="title">Review and sign</h1>
+			<p class="vl-intro" id="intro">Loading your document…</p>
+			<div class="vl-doc" id="doc" hidden tabindex="0" aria-label="Document text"></div>
+			<p class="vl-muted"><a id="pdf" href="#" target="_blank" rel="noopener">Open as PDF</a></p>
+			<form id="form" hidden>
+				<div class="vl-check"><input id="agree" type="checkbox" required /><label for="agree" id="consent"></label></div>
+				<div class="vl-field"><label for="name">Type your full name to sign <span class="req">*</span></label><input id="name" required autocomplete="name" /></div>
+				<div class="vl-sig" id="sig" aria-hidden="true"></div>
+				<div class="vl-error" id="error" role="alert" hidden></div>
+				<div class="vl-row">
+					<button class="vl-btn accent" id="submit" type="submit">Sign document</button>
+					<button class="vl-link" id="decline" type="button">I do not want to sign</button>
+				</div>
+			</form>
+			{% endif %}
+		</div>
+	</main>
+	{% if found %}
+	<script>
+	(function () {
+		const token = {{ token | tojson }};
+		const csrf = {{ csrf_token | tojson }};
+		const el = (id) => document.getElementById(id);
+		const api = (name) => "/api/method/vouchstone_legalcrm.api.sign." + name;
+		const pdfUrl = api("download") + "?token=" + encodeURIComponent(token);
+		function fail(message) { const e = el("error"); e.textContent = message; e.hidden = false; }
+		function serverMessage(data, fallback) {
+			try { return JSON.parse(JSON.parse(data._server_messages)[0]).message.replace(/<[^>]+>/g, ""); } catch (e) { return fallback; }
+		}
+		async function post(name, body) {
+			const res = await fetch(api(name), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json", "X-Frappe-CSRF-Token": csrf }, body: JSON.stringify(Object.assign({ token: token }, body)) });
+			const data = await res.json().catch(() => ({}));
+			if (!res.ok) throw new Error(serverMessage(data, "Something went wrong. Please try again."));
+			return data.message;
+		}
+		function done(heading, text, showPdf) {
+			el("title").textContent = heading;
+			el("intro").textContent = text;
+			el("doc").hidden = true;
+			el("form").hidden = true;
+			el("pdf").parentElement.hidden = !showPdf;
+			if (showPdf) el("pdf").textContent = "Download your signed copy (PDF)";
+			window.scrollTo({ top: 0 });
+		}
+		el("pdf").href = pdfUrl;
+		fetch(api("view") + "?token=" + encodeURIComponent(token), { headers: { Accept: "application/json" } })
+			.then((r) => r.json().then((d) => ({ ok: r.ok, d: d })))
+			.then(({ ok, d }) => {
+				if (!ok) return done("This link is not valid any more", "Please ask the firm to send a new one.", false);
+				const v = d.message;
+				el("title").textContent = v.title;
+				if (v.status === "Signed") return done("Signed", "Signed by " + v.signed_name + ". A copy was emailed to you.", true);
+				if (v.status === "Declined") return done("You declined to sign", "The firm has been told. Contact them if this was a mistake.", false);
+				el("intro").textContent = v.firm_name + " asked you to review and sign this document. Read it, then sign at the bottom.";
+				el("doc").innerHTML = v.body; // sanitized on the server
+				el("doc").hidden = false;
+				el("consent").textContent = v.consent;
+				el("name").value = v.signer_name;
+				el("sig").textContent = v.signer_name;
+				el("form").hidden = false;
+			})
+			.catch(() => done("We could not load the document", "Check your connection and reload the page.", false));
+		el("name").addEventListener("input", () => { el("sig").textContent = el("name").value; });
+		el("form").addEventListener("submit", async (e) => {
+			e.preventDefault();
+			el("error").hidden = true;
+			el("submit").disabled = true;
+			el("submit").textContent = "Signing…";
+			try {
+				await post("submit", { full_name: el("name").value, agree: el("agree").checked ? 1 : 0 });
+				done("Signed. Thank you.", "We emailed you a copy for your records.", true);
+			} catch (err) {
+				fail(err.message);
+				el("submit").disabled = false;
+				el("submit").textContent = "Sign document";
+			}
+		});
+		el("decline").addEventListener("click", async () => {
+			if (el("decline").dataset.armed !== "1") {
+				el("decline").dataset.armed = "1";
+				el("decline").textContent = "Tap again to confirm you do not want to sign";
+				return;
+			}
+			try { await post("decline", { reason: "" }); done("You declined to sign", "The firm has been told. Contact them if this was a mistake.", false); } catch (err) { fail(err.message); }
+		});
+	})();
+	</script>
+	{% endif %}
+</body>
+</html>
