@@ -1,4 +1,4 @@
-livekit-agents>=1.9,<2
+livekit-agents>=1.9.6,<2
 livekit-plugins-elevenlabs>=1.9,<2
 livekit-plugins-anthropic>=1.9,<2
 livekit-plugins-silero>=1.9,<2
